@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: brightleaf_db
+    environment:
+      POSTGRES_DB: brightleaf
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d brightleaf"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: platform/api/Dockerfile
+    container_name: brightleaf_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/brightleaf
+      HUB_OUTBOX_DIR: /app/data_package/outbox
+      HUB_INBOX_DIR: /app/data_package/inbox
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data_package:/app/data_package
+
+  worker:
+    build:
+      context: .
+      dockerfile: platform/worker/Dockerfile
+    container_name: brightleaf_worker
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/brightleaf
+      HUB_OUTBOX_DIR: /app/data_package/outbox
+      HUB_INBOX_DIR: /app/data_package/inbox
+      SCAN_INTERVAL_SECONDS: 5
+    volumes:
+      - ./data_package:/app/data_package
+
+  simulator:
+    build:
+      context: .
+      dockerfile: simulator/Dockerfile
+    container_name: brightleaf_simulator
+    environment:
+      HUB_OUTBOX_DIR: /app/data_package/outbox
+      HUB_INBOX_DIR: /app/data_package/inbox
+    volumes:
+      - ./data_package:/app/data_package
+
+volumes:
+  pgdata:
