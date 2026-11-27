@@ -41,6 +41,7 @@ scratch/
 .pytest_cache/
 .coverage
 htmlcov/
+docs/videos/
 
 # Node / Frontend
 node_modules/

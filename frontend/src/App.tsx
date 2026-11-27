@@ -27,7 +27,6 @@ import { ChangePipelineScreen } from './components/ChangePipelineScreen';
 import { BusinessAccountsScreen } from './components/BusinessAccountsScreen';
 import { InvoiceCaptureScreen } from './components/InvoiceCaptureScreen';
 import { AskStoresScreen } from './components/AskStoresScreen';
-import { StyleGuideScreen } from './components/StyleGuideScreen';
 import { CommandPalette } from './components/ui/CommandPalette';
 import { ErrorAlert } from './components/Common';
 
@@ -40,7 +39,6 @@ export const tabToPath: Record<NavTabType, string> = {
   accounts: '/accounts',
   invoices: '/invoices',
   'ask-stores': '/ask-stores',
-  styleguide: '/styleguide',
 };
 
 export const pathToTab = (pathname: string): NavTabType => {
@@ -60,8 +58,6 @@ export const pathToTab = (pathname: string): NavTabType => {
       return 'invoices';
     case '/ask-stores':
       return 'ask-stores';
-    case '/styleguide':
-      return 'styleguide';
     case '/dashboard':
     case '/':
     default:
@@ -350,9 +346,7 @@ export const App: React.FC = () => {
             <AskStoresScreen
               selectedStore={selectedStore}
             />
-          ) : (
-            <StyleGuideScreen />
-          )}
+          ) : null}
         </main>
       </div>
 

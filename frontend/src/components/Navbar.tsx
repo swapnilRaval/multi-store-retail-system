@@ -2,7 +2,7 @@ import React from 'react';
 import { Store as StoreIcon, Calendar, Activity, RefreshCw } from 'lucide-react';
 import { Store } from '../types';
 
-export type TabType = 'daily' | 'transactions' | 'price-list' | 'pipeline' | 'accounts' | 'invoices' | 'ask-stores' | 'styleguide';
+export type TabType = 'daily' | 'transactions' | 'price-list' | 'pipeline' | 'accounts' | 'invoices' | 'ask-stores';
 
 interface NavbarProps {
   stores: Store[];
@@ -117,16 +117,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }`}
               >
                 <span>Ask Stores (5B)</span>
-              </button>
-              <button
-                onClick={() => onSelectTab('styleguide')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition whitespace-nowrap flex items-center gap-1 border ${
-                  activeTab === 'styleguide'
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                    : 'text-indigo-600 hover:text-indigo-800 bg-indigo-50 border-indigo-200'
-                }`}
-              >
-                <span>Style Guide (Phase 3.5)</span>
               </button>
             </nav>
           </div>

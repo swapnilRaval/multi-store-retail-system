@@ -2,6 +2,9 @@
 
 An enterprise-grade, resilient retail operations platform connecting in-store edge hubs with central cloud operations, automated cash & shift reconciliation, bi-directional price synchronization, and auditable AI-assisted invoice capture and natural language store analytics.
 
+> [!IMPORTANT]
+> **Official Assessment Scoring Guide**: See [docs/SCORING_GUIDE.md](file:///d:/Swapnil/Interview-task-2/docs/SCORING_GUIDE.md) for a direct 1-to-1 breakdown cross-referencing each grading area (**Connector 25%**, **AI Features 25%**, **Reconciliation & Dashboard 20%**, **Pricing 15%**, **Simulator 10%**, **Code Quality 5%**) against implemented source files, automated test commands, and live UI verification steps.
+
 ---
 
 ## 1. System Architecture & Data Flow
@@ -233,6 +236,8 @@ We selected and completed the **two highest-value bonus features**:
 
 ## 8. Documentation Index
 
+- **Assessment Scoring Guide (Rubric Mapping)**: [docs/SCORING_GUIDE.md](file:///d:/Swapnil/Interview-task-2/docs/SCORING_GUIDE.md)
+- **Recorded Video Walkthrough (WebM / HD)**: [docs/demo_walkthrough.webm](file:///d:/Swapnil/Interview-task-2/docs/demo_walkthrough.webm)
 - **ER Diagram & Schema Reference**: [docs/erd.png](file:///d:/Swapnil/Interview-task-2/docs/erd.png) and [docs/erd.md](file:///d:/Swapnil/Interview-task-2/docs/erd.md)
 - **OpenAPI 3.0 Specification**: [docs/openapi.json](file:///d:/Swapnil/Interview-task-2/docs/openapi.json)
 - **One-Page Technical Summary**: [docs/TECHNICAL_SUMMARY.md](file:///d:/Swapnil/Interview-task-2/docs/TECHNICAL_SUMMARY.md)

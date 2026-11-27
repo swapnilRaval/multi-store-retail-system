@@ -8,7 +8,6 @@ import {
   Building2,
   FileText,
   Sparkles,
-  Palette,
   Store as StoreIcon,
   ChevronLeft,
   ChevronRight,
@@ -23,8 +22,7 @@ export type NavTabType =
   | 'pipeline'
   | 'accounts'
   | 'invoices'
-  | 'ask-stores'
-  | 'styleguide';
+  | 'ask-stores';
 
 interface SidebarProps {
   activeTab: NavTabType;
@@ -54,7 +52,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'accounts' as NavTabType, label: 'House Accounts', icon: Building2 },
     { id: 'invoices' as NavTabType, label: 'Invoice Capture', icon: FileText, isAI: true, badge: '5A' },
     { id: 'ask-stores' as NavTabType, label: 'Ask Your Stores', icon: Sparkles, isAI: true, badge: '5B' },
-    { id: 'styleguide' as NavTabType, label: 'Design System', icon: Palette, badge: '3.5' },
   ];
 
   return (
@@ -64,31 +61,46 @@ export const Sidebar: React.FC<SidebarProps> = ({
       }`}
     >
       {/* App Branding Header */}
-      <div className="h-16 flex items-center justify-between px-4 border-b border-[var(--border-subtle)]">
-        <div className="flex items-center gap-3 overflow-hidden">
-          <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-600/30 flex-shrink-0">
-            B
-          </div>
-          {!isCollapsed && (
-            <div className="overflow-hidden leading-tight">
-              <span className="text-sm font-bold tracking-tight text-[var(--text-primary)] block truncate">
-                Brightleaf
-              </span>
-              <span className="text-[10px] font-mono text-[var(--text-muted)] tracking-wider uppercase block">
-                Store Operations
-              </span>
+      <div className={`h-16 flex items-center border-b border-[var(--border-subtle)] ${
+        isCollapsed ? 'justify-center px-2' : 'justify-between px-4'
+      }`}>
+        {isCollapsed ? (
+          <button
+            onClick={onToggleCollapse}
+            title="Expand sidebar"
+            className="w-10 h-10 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] transition group shadow-sm"
+          >
+            <div className="w-6 h-6 rounded bg-[var(--accent)] text-white font-bold text-xs flex items-center justify-center shadow-sm group-hover:hidden">
+              B
             </div>
-          )}
-        </div>
+            <ChevronRight className="w-4 h-4 hidden group-hover:block text-[var(--accent)]" />
+          </button>
+        ) : (
+          <>
+            <div className="flex items-center gap-3 overflow-hidden">
+              <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-600/30 flex-shrink-0">
+                B
+              </div>
+              <div className="overflow-hidden leading-tight">
+                <span className="text-sm font-bold tracking-tight text-[var(--text-primary)] block truncate">
+                  Brightleaf
+                </span>
+                <span className="text-[10px] font-mono text-[var(--text-muted)] tracking-wider uppercase block">
+                  Store Operations
+                </span>
+              </div>
+            </div>
 
-        {/* Collapse Toggle */}
-        <button
-          onClick={onToggleCollapse}
-          title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar (tablet layout)'}
-          className="p-1 rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition"
-        >
-          {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-        </button>
+            {/* Collapse Toggle */}
+            <button
+              onClick={onToggleCollapse}
+              title="Collapse sidebar"
+              className="p-1.5 rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+          </>
+        )}
       </div>
 
       {/* Store Switcher */}
@@ -134,9 +146,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               key={item.id}
               onClick={() => onSelectTab(item.id)}
               title={isCollapsed ? item.label : undefined}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-xs font-medium transition-colors duration-150 text-left ${
+              className={`flex items-center transition-colors duration-150 ${
+                isCollapsed
+                  ? 'w-10 h-10 mx-auto justify-center rounded-lg'
+                  : 'w-full gap-3 px-3 py-2 rounded-md text-left text-xs font-medium'
+              } ${
                 isActive
-                  ? 'bg-[var(--accent)]/15 text-[var(--text-primary)] border-l-2 border-[var(--accent)] font-semibold'
+                  ? isCollapsed
+                    ? 'bg-[var(--accent)]/20 text-[var(--accent)] border border-[var(--accent)]/40 font-semibold shadow-sm'
+                    : 'bg-[var(--accent)]/15 text-[var(--text-primary)] border-l-2 border-[var(--accent)] font-semibold'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]'
               }`}
             >

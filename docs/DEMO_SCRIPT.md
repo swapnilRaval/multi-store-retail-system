@@ -1,6 +1,9 @@
 # Brightleaf Multi-Store Retail Operations Platform
 ## End-to-End Demo Video Script (5–10 Minutes)
 
+> [!NOTE]
+> An automated, high-definition (1920x1080) walkthrough video recorded directly from the running web application via Playwright is available at [docs/demo_walkthrough.webm](file:///d:/Swapnil/Interview-task-2/docs/demo_walkthrough.webm).
+
 **Target Runtime**: 9 minutes 30 seconds  
 **Speaker**: Technical Lead / Systems Architect  
 **Setup Checklist Before Recording**:

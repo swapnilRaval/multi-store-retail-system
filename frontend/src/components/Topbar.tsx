@@ -32,7 +32,6 @@ const tabTitles: Record<NavTabType, { title: string; subtitle: string }> = {
   accounts: { title: 'House Business Accounts', subtitle: 'Customer ledgers, credit limits, and monthly statements' },
   invoices: { title: 'AI Invoice Capture (Module 5A)', subtitle: 'Automated invoice extraction, zero-LLM math verification & retail margins' },
   'ask-stores': { title: 'Ask Your Stores (Module 5B)', subtitle: 'Natural-language analytics over audited store query functions' },
-  styleguide: { title: 'CRM Design System', subtitle: 'Linear-grade visual language tokens, components and typography' },
 };
 
 export const Topbar: React.FC<TopbarProps> = ({
