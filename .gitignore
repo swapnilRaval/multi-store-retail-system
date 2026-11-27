@@ -24,7 +24,6 @@ venv/
 ENV/
 
 # Environment variables
-.env
 
 # Database / SQLite / Temp
 *.db
@@ -32,7 +31,6 @@ ENV/
 scratch/
 
 # IDE / Editor
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -52,3 +50,4 @@ frontend/.vite/
 Thumbs.db
 Desktop.ini
 .DS_Store
+config.bat
