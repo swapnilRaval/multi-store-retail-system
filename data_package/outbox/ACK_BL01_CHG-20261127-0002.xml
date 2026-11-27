@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ChangeAck changeId="CHG-20261127-0002" storeId="BL01" processed="2026-11-27 15:11:26" result="APPLIED">
+  <ItemResult code="037000002017" variant="000" action="update" result="APPLIED"/>
+  <ItemResult code="037000004042" variant="000" action="update" result="APPLIED"/>
+  <ItemResult code="037000006169" variant="000" action="update" result="APPLIED"/>
+  <ItemResult code="037000008163" variant="000" action="update" result="APPLIED"/>
+  <ItemResult code="037000013204" variant="000" action="update" result="APPLIED"/>
+  <ItemResult code="041333000046" variant="000" action="update" result="APPLIED"/>
+  <ItemResult code="300450000248" variant="000" action="update" result="APPLIED"/>
+  <ItemResult code="035000004048" variant="000" action="update" result="APPLIED"/>
+  <ItemResult code="072140002022" variant="000" action="update" result="APPLIED"/>
+</ChangeAck>

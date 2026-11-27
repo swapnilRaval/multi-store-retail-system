@@ -48,3 +48,10 @@
 [2026-11-26 10:56:10 UTC] Inbox watcher stopped by user.
 [2026-11-27 06:28:02 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
 [2026-11-27 06:32:48 UTC] Inbox watcher stopped by user.
+[2026-11-27 09:41:26 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
+[2026-11-27 09:41:26 UTC] Processing incoming inbox file: CHG-20261127-0002.xml
+[2026-11-27 09:41:26 UTC] Generated ACK_BL01_CHG-20261127-0002.xml (APPLIED: 9 applied, 0 rejected)
+[2026-11-27 09:41:26 UTC] Processing incoming inbox file: CHG-20261127-0003.xml
+[2026-11-27 09:41:26 UTC] Generated ACK_BL01_CHG-20261127-0003.xml (APPLIED: 9 applied, 0 rejected)
+[2026-11-27 09:41:26 UTC] Processing incoming inbox file: CHG-20261127-0004.xml
+[2026-11-27 09:41:26 UTC] Generated ACK_BL02_CHG-20261127-0004.xml (APPLIED: 1 applied, 0 rejected)
