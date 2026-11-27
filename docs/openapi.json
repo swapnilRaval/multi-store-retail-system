@@ -1,0 +1,4617 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Brightleaf Market Operations Platform",
+    "description": "Multi-store retail operations and reconciliation platform",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/stores": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "List Stores",
+        "operationId": "list_stores_api_stores_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StoreResponse"
+                  },
+                  "type": "array",
+                  "title": "Response List Stores Api Stores Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stores/{store_id}/dates": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "List Available Dates",
+        "operationId": "list_available_dates_api_stores__store_id__dates_get",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Store Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "title": "Response List Available Dates Api Stores  Store Id  Dates Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/latest": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Get Latest Store Date",
+        "operationId": "get_latest_store_date_api_dashboard_latest_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/LatestStoreDateResponse"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Get Latest Store Date Api Dashboard Latest Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/headline": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Get Headline",
+        "operationId": "get_headline_api_dashboard_headline_get",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Store ID, e.g. BL01",
+              "title": "Store Id"
+            },
+            "description": "Store ID, e.g. BL01"
+          },
+          {
+            "name": "business_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Business date, YYYY-MM-DD",
+              "title": "Business Date"
+            },
+            "description": "Business date, YYYY-MM-DD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeadlineFiguresResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/sales-by-hour": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Get Sales By Hour",
+        "operationId": "get_sales_by_hour_api_dashboard_sales_by_hour_get",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Store Id"
+            }
+          },
+          {
+            "name": "business_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Business Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HourlySalesPoint"
+                  },
+                  "title": "Response Get Sales By Hour Api Dashboard Sales By Hour Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/tenders": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Get Tenders",
+        "operationId": "get_tenders_api_dashboard_tenders_get",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Store Id"
+            }
+          },
+          {
+            "name": "business_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Business Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TenderBreakdownItem"
+                  },
+                  "title": "Response Get Tenders Api Dashboard Tenders Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/departments": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Get Departments",
+        "operationId": "get_departments_api_dashboard_departments_get",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Store Id"
+            }
+          },
+          {
+            "name": "business_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Business Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DepartmentBreakdownItem"
+                  },
+                  "title": "Response Get Departments Api Dashboard Departments Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/watch-list": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Get Watch List",
+        "operationId": "get_watch_list_api_dashboard_watch_list_get",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Store Id"
+            }
+          },
+          {
+            "name": "business_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Business Date"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WatchListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transactions": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Search Transactions",
+        "operationId": "search_transactions_api_transactions_get",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Store Id"
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "name": "department_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Department Code"
+            }
+          },
+          {
+            "name": "tender_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tender Type"
+            }
+          },
+          {
+            "name": "event_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Event Type"
+            }
+          },
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Device Id"
+            }
+          },
+          {
+            "name": "staff_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Staff Id"
+            }
+          },
+          {
+            "name": "is_flagged",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Flagged"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionSearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transactions/{transaction_id}": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Get Transaction Detail",
+        "operationId": "get_transaction_detail_api_transactions__transaction_id__get",
+        "parameters": [
+          {
+            "name": "transaction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Transaction Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/price-list": {
+      "get": {
+        "tags": [
+          "dashboard",
+          "price-list"
+        ],
+        "summary": "List Price List",
+        "operationId": "list_price_list_api_price_list_get",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Store Id"
+            }
+          },
+          {
+            "name": "department_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Department Code"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "active_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Active Only"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/price-changes/preview": {
+      "post": {
+        "tags": [
+          "dashboard",
+          "price-changes"
+        ],
+        "summary": "Preview Bulk Price Rule",
+        "operationId": "preview_bulk_price_rule_api_price_changes_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkPriceRulePreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkPriceRulePreviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/price-changes": {
+      "post": {
+        "tags": [
+          "dashboard",
+          "price-changes"
+        ],
+        "summary": "Submit Price Change",
+        "operationId": "submit_price_change_api_price_changes_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitPriceChangeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceChangeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "dashboard",
+          "price-changes"
+        ],
+        "summary": "List Price Changes",
+        "operationId": "list_price_changes_api_price_changes_get",
+        "parameters": [
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Store Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceChangesListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/price-changes/{change_id}": {
+      "get": {
+        "tags": [
+          "dashboard",
+          "price-changes"
+        ],
+        "summary": "Get Price Change",
+        "operationId": "get_price_change_api_price_changes__change_id__get",
+        "parameters": [
+          {
+            "name": "change_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Change Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceChangeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/price-changes/{change_id}/resend": {
+      "post": {
+        "tags": [
+          "dashboard",
+          "price-changes"
+        ],
+        "summary": "Fix And Resend Price Change",
+        "operationId": "fix_and_resend_price_change_api_price_changes__change_id__resend_post",
+        "parameters": [
+          {
+            "name": "change_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Change Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FixAndResendPriceChangeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceChangeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/business-accounts": {
+      "get": {
+        "tags": [
+          "dashboard",
+          "business-accounts"
+        ],
+        "summary": "List Business Accounts",
+        "operationId": "list_business_accounts_api_business_accounts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BusinessAccountItem"
+                  },
+                  "type": "array",
+                  "title": "Response List Business Accounts Api Business Accounts Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/business-accounts/{account_id}/statement": {
+      "get": {
+        "tags": [
+          "dashboard",
+          "business-accounts"
+        ],
+        "summary": "Get Business Account Statement",
+        "operationId": "get_business_account_statement_api_business_accounts__account_id__statement_get",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2030,
+              "minimum": 2020,
+              "default": 2026,
+              "title": "Year"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 12,
+              "minimum": 1,
+              "default": 10,
+              "title": "Month"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessAccountStatementResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invoices/samples": {
+      "get": {
+        "tags": [
+          "dashboard",
+          "ai-invoices"
+        ],
+        "summary": "List Sample Invoices",
+        "description": "Lists the 6 supplier invoices provided in data_package/invoices.",
+        "operationId": "list_sample_invoices_api_invoices_samples_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response List Sample Invoices Api Invoices Samples Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invoices/extract": {
+      "post": {
+        "tags": [
+          "dashboard",
+          "ai-invoices"
+        ],
+        "summary": "Extract And Validate Invoice",
+        "description": "Extracts invoice details and performs strict code-side Decimal validation and catalog matching.",
+        "operationId": "extract_and_validate_invoice_api_invoices_extract_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_extract_and_validate_invoice_api_invoices_extract_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidatedInvoice-Output"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invoices/suggest-prices": {
+      "post": {
+        "tags": [
+          "dashboard",
+          "ai-invoices"
+        ],
+        "summary": "Suggest Invoice Prices",
+        "description": "Computes margins and suggested retail prices from an invoice.\nPrice = Unit_Cost / (1 - Target_Margin), rounded with standard retail rules.",
+        "operationId": "suggest_invoice_prices_api_invoices_suggest_prices_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_suggest_invoice_prices_api_invoices_suggest_prices_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PricingSuggestion"
+                  },
+                  "type": "array",
+                  "title": "Response Suggest Invoice Prices Api Invoices Suggest Prices Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invoices/confirm": {
+      "post": {
+        "tags": [
+          "dashboard",
+          "ai-invoices"
+        ],
+        "summary": "Confirm And Save Invoice",
+        "description": "Saves verified invoice as a purchase record with matched catalog items.",
+        "operationId": "confirm_and_save_invoice_api_invoices_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmInvoiceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invoices": {
+      "get": {
+        "tags": [
+          "dashboard",
+          "ai-invoices"
+        ],
+        "summary": "List Purchases",
+        "description": "Lists all confirmed supplier invoices.",
+        "operationId": "list_purchases_api_invoices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PurchaseResponse"
+                  },
+                  "type": "array",
+                  "title": "Response List Purchases Api Invoices Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ask-stores": {
+      "post": {
+        "tags": [
+          "dashboard",
+          "ai-ask-stores"
+        ],
+        "summary": "Ask Stores Query",
+        "description": "Natural-language store operations query interface.\nModel selects from fixed, typed tool suite. Raw SQL is strictly disallowed.",
+        "operationId": "ask_stores_query_api_ask_stores_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskStoresRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskStoresResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ask-stores/tools": {
+      "get": {
+        "tags": [
+          "dashboard",
+          "ai-ask-stores"
+        ],
+        "summary": "List Ask Stores Tools",
+        "description": "Lists the 8 fixed query tools available to Ask Your Stores.",
+        "operationId": "list_ask_stores_tools_api_ask_stores_tools_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response List Ask Stores Tools Api Ask Stores Tools Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reconciliation": {
+      "get": {
+        "tags": [
+          "dashboard",
+          "reconciliation"
+        ],
+        "summary": "Get Reconciliation Summary",
+        "operationId": "get_reconciliation_summary_api_reconciliation_get",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start Date"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Date"
+            }
+          },
+          {
+            "name": "store_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Store Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AskStoresRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "AskStoresRequest"
+      },
+      "AskStoresResponse": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "tool_called": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Called"
+          },
+          "parameters": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parameters"
+          },
+          "result_table": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Table"
+          },
+          "columns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Columns"
+          },
+          "is_unanswerable": {
+            "type": "boolean",
+            "title": "Is Unanswerable",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "answer"
+        ],
+        "title": "AskStoresResponse"
+      },
+      "Body_extract_and_validate_invoice_api_invoices_extract_post": {
+        "properties": {
+          "file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Path"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          }
+        },
+        "type": "object",
+        "title": "Body_extract_and_validate_invoice_api_invoices_extract_post"
+      },
+      "Body_suggest_invoice_prices_api_invoices_suggest_prices_post": {
+        "properties": {
+          "validated_invoice": {
+            "$ref": "#/components/schemas/ValidatedInvoice-Input"
+          },
+          "target_margin_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Target Margin Pct",
+            "default": "35.0"
+          }
+        },
+        "type": "object",
+        "required": [
+          "validated_invoice"
+        ],
+        "title": "Body_suggest_invoice_prices_api_invoices_suggest_prices_post"
+      },
+      "BulkPriceChangePreviewItem": {
+        "properties": {
+          "item_code": {
+            "type": "string",
+            "title": "Item Code"
+          },
+          "variant_code": {
+            "type": "string",
+            "title": "Variant Code"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "department_code": {
+            "type": "string",
+            "title": "Department Code"
+          },
+          "old_price": {
+            "type": "string",
+            "title": "Old Price"
+          },
+          "new_price": {
+            "type": "string",
+            "title": "New Price"
+          },
+          "delta": {
+            "type": "string",
+            "title": "Delta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_code",
+          "variant_code",
+          "description",
+          "department_code",
+          "old_price",
+          "new_price",
+          "delta"
+        ],
+        "title": "BulkPriceChangePreviewItem"
+      },
+      "BulkPriceRulePreviewRequest": {
+        "properties": {
+          "store_id": {
+            "type": "string",
+            "title": "Store Id"
+          },
+          "department_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Code"
+          },
+          "rule_type": {
+            "type": "string",
+            "title": "Rule Type"
+          },
+          "delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Delta"
+          },
+          "rounding_rule": {
+            "type": "string",
+            "title": "Rounding Rule",
+            "default": "NONE"
+          }
+        },
+        "type": "object",
+        "required": [
+          "store_id",
+          "rule_type",
+          "delta"
+        ],
+        "title": "BulkPriceRulePreviewRequest"
+      },
+      "BulkPriceRulePreviewResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BulkPriceChangePreviewItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total_affected": {
+            "type": "integer",
+            "title": "Total Affected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total_affected"
+        ],
+        "title": "BulkPriceRulePreviewResponse"
+      },
+      "BusinessAccountChargeItem": {
+        "properties": {
+          "transaction_id": {
+            "type": "integer",
+            "title": "Transaction Id"
+          },
+          "business_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Business Date"
+          },
+          "sequence_no": {
+            "type": "integer",
+            "title": "Sequence No"
+          },
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "store_id": {
+            "type": "string",
+            "title": "Store Id"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "transaction_id",
+          "business_date",
+          "sequence_no",
+          "device_id",
+          "store_id",
+          "amount"
+        ],
+        "title": "BusinessAccountChargeItem"
+      },
+      "BusinessAccountItem": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "business_name": {
+            "type": "string",
+            "title": "Business Name"
+          },
+          "home_store": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Home Store"
+          },
+          "credit_limit": {
+            "type": "string",
+            "title": "Credit Limit"
+          },
+          "terms": {
+            "type": "string",
+            "title": "Terms"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "current_balance": {
+            "type": "string",
+            "title": "Current Balance"
+          },
+          "available_credit": {
+            "type": "string",
+            "title": "Available Credit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "business_name",
+          "credit_limit",
+          "terms",
+          "status",
+          "current_balance",
+          "available_credit"
+        ],
+        "title": "BusinessAccountItem"
+      },
+      "BusinessAccountStatementResponse": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "business_name": {
+            "type": "string",
+            "title": "Business Name"
+          },
+          "home_store": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Home Store"
+          },
+          "credit_limit": {
+            "type": "string",
+            "title": "Credit Limit"
+          },
+          "terms": {
+            "type": "string",
+            "title": "Terms"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "month": {
+            "type": "integer",
+            "title": "Month"
+          },
+          "opening_balance": {
+            "type": "string",
+            "title": "Opening Balance"
+          },
+          "total_charges": {
+            "type": "string",
+            "title": "Total Charges"
+          },
+          "total_payments": {
+            "type": "string",
+            "title": "Total Payments"
+          },
+          "closing_balance": {
+            "type": "string",
+            "title": "Closing Balance"
+          },
+          "available_credit": {
+            "type": "string",
+            "title": "Available Credit"
+          },
+          "charges": {
+            "items": {
+              "$ref": "#/components/schemas/BusinessAccountChargeItem"
+            },
+            "type": "array",
+            "title": "Charges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "business_name",
+          "credit_limit",
+          "terms",
+          "status",
+          "year",
+          "month",
+          "opening_balance",
+          "total_charges",
+          "total_payments",
+          "closing_balance",
+          "available_credit",
+          "charges"
+        ],
+        "title": "BusinessAccountStatementResponse"
+      },
+      "CandidateMatch-Input": {
+        "properties": {
+          "item_code": {
+            "type": "string",
+            "title": "Item Code"
+          },
+          "variant_code": {
+            "type": "string",
+            "title": "Variant Code"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "department_code": {
+            "type": "string",
+            "title": "Department Code"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Price"
+          },
+          "confidence_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Confidence Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_code",
+          "variant_code",
+          "description",
+          "department_code",
+          "price",
+          "confidence_score"
+        ],
+        "title": "CandidateMatch"
+      },
+      "CandidateMatch-Output": {
+        "properties": {
+          "item_code": {
+            "type": "string",
+            "title": "Item Code"
+          },
+          "variant_code": {
+            "type": "string",
+            "title": "Variant Code"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "department_code": {
+            "type": "string",
+            "title": "Department Code"
+          },
+          "price": {
+            "type": "string",
+            "title": "Price"
+          },
+          "confidence_score": {
+            "type": "string",
+            "title": "Confidence Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_code",
+          "variant_code",
+          "description",
+          "department_code",
+          "price",
+          "confidence_score"
+        ],
+        "title": "CandidateMatch"
+      },
+      "ConfirmInvoiceLineInput": {
+        "properties": {
+          "raw_item_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Item Code"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "quantity_cases": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity Cases"
+          },
+          "units_per_case": {
+            "type": "integer",
+            "title": "Units Per Case",
+            "default": 1
+          },
+          "case_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Case Cost"
+          },
+          "unit_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Unit Cost"
+          },
+          "line_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Line Total"
+          },
+          "matched_item_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Item Code"
+          },
+          "matched_variant_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Variant Code"
+          },
+          "match_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Confidence"
+          },
+          "match_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Type"
+          },
+          "validation_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validation Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "description",
+          "quantity_cases",
+          "case_cost",
+          "unit_cost",
+          "line_total"
+        ],
+        "title": "ConfirmInvoiceLineInput"
+      },
+      "ConfirmInvoiceRequest": {
+        "properties": {
+          "supplier_name": {
+            "type": "string",
+            "title": "Supplier Name"
+          },
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice Number"
+          },
+          "invoice_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Invoice Date"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "terms": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terms"
+          },
+          "po_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Po Number"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          },
+          "file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Path"
+          },
+          "subtotal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Subtotal"
+          },
+          "fees": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Fees",
+            "default": "0.00"
+          },
+          "discounts": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Discounts",
+            "default": "0.00"
+          },
+          "total_amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Total Amount"
+          },
+          "validation_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Validation Flags",
+            "default": []
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/ConfirmInvoiceLineInput"
+            },
+            "type": "array",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplier_name",
+          "invoice_number",
+          "invoice_date",
+          "subtotal",
+          "total_amount",
+          "lines"
+        ],
+        "title": "ConfirmInvoiceRequest"
+      },
+      "DepartmentBreakdownItem": {
+        "properties": {
+          "department_code": {
+            "type": "string",
+            "title": "Department Code"
+          },
+          "department_name": {
+            "type": "string",
+            "title": "Department Name"
+          },
+          "quantity": {
+            "type": "string",
+            "title": "Quantity"
+          },
+          "sales": {
+            "type": "string",
+            "title": "Sales"
+          },
+          "percentage": {
+            "type": "string",
+            "title": "Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "department_code",
+          "department_name",
+          "quantity",
+          "sales",
+          "percentage"
+        ],
+        "title": "DepartmentBreakdownItem"
+      },
+      "FixAndResendPriceChangeRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PriceChangeItemInput"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "FixAndResendPriceChangeRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HeadlineFiguresResponse": {
+        "properties": {
+          "store_id": {
+            "type": "string",
+            "title": "Store Id"
+          },
+          "business_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Business Date"
+          },
+          "total_sales": {
+            "type": "string",
+            "title": "Total Sales"
+          },
+          "counter_sales": {
+            "type": "string",
+            "title": "Counter Sales"
+          },
+          "self_checkout_sales": {
+            "type": "string",
+            "title": "Self Checkout Sales"
+          },
+          "transaction_count": {
+            "type": "integer",
+            "title": "Transaction Count"
+          },
+          "average_basket": {
+            "type": "string",
+            "title": "Average Basket"
+          },
+          "gift_card_loads": {
+            "type": "string",
+            "title": "Gift Card Loads"
+          },
+          "flagged_count": {
+            "type": "integer",
+            "title": "Flagged Count"
+          },
+          "last_updated": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Updated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "store_id",
+          "business_date",
+          "total_sales",
+          "counter_sales",
+          "self_checkout_sales",
+          "transaction_count",
+          "average_basket",
+          "gift_card_loads",
+          "flagged_count",
+          "last_updated"
+        ],
+        "title": "HeadlineFiguresResponse"
+      },
+      "HourlySalesPoint": {
+        "properties": {
+          "hour": {
+            "type": "string",
+            "title": "Hour"
+          },
+          "sales": {
+            "type": "string",
+            "title": "Sales"
+          },
+          "transaction_count": {
+            "type": "integer",
+            "title": "Transaction Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hour",
+          "sales",
+          "transaction_count"
+        ],
+        "title": "HourlySalesPoint"
+      },
+      "ItemListItem": {
+        "properties": {
+          "item_code": {
+            "type": "string",
+            "title": "Item Code"
+          },
+          "variant_code": {
+            "type": "string",
+            "title": "Variant Code"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "department_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Code"
+          },
+          "department_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Name"
+          },
+          "price": {
+            "type": "string",
+            "title": "Price"
+          },
+          "pending_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending Price"
+          },
+          "pending_change_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending Change Id"
+          },
+          "tax_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tax Group"
+          },
+          "min_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Age",
+            "default": 0
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit",
+            "default": "EA"
+          },
+          "containers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Containers",
+            "default": 1
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active",
+            "default": true
+          },
+          "is_known_master": {
+            "type": "boolean",
+            "title": "Is Known Master",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_code",
+          "variant_code",
+          "price"
+        ],
+        "title": "ItemListItem"
+      },
+      "LatestStoreDateResponse": {
+        "properties": {
+          "store_id": {
+            "type": "string",
+            "title": "Store Id"
+          },
+          "business_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Business Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "store_id",
+          "business_date"
+        ],
+        "title": "LatestStoreDateResponse"
+      },
+      "PriceChangeItemInput": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "title": "Action",
+            "default": "update"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "variant": {
+            "type": "string",
+            "title": "Variant",
+            "default": "000"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "dept": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dept"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "tax_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tax Group"
+          },
+          "min_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Age",
+            "default": 0
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit",
+            "default": "EA"
+          },
+          "containers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Containers",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "PriceChangeItemInput"
+      },
+      "PriceChangeResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "change_id": {
+            "type": "string",
+            "title": "Change Id"
+          },
+          "store_id": {
+            "type": "string",
+            "title": "Store Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "sent_file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent File Path"
+          },
+          "raw_xml": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Xml"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payload"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "rejection_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejection Reason"
+          },
+          "parent_change_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Change Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "change_id",
+          "store_id",
+          "status",
+          "created_at"
+        ],
+        "title": "PriceChangeResponse"
+      },
+      "PriceChangesListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PriceChangeResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "pages": {
+            "type": "integer",
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit",
+          "pages"
+        ],
+        "title": "PriceChangesListResponse"
+      },
+      "PriceListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ItemListItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "pages": {
+            "type": "integer",
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit",
+          "pages"
+        ],
+        "title": "PriceListResponse"
+      },
+      "PricingSuggestion": {
+        "properties": {
+          "item_code": {
+            "type": "string",
+            "title": "Item Code"
+          },
+          "variant_code": {
+            "type": "string",
+            "title": "Variant Code"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "department_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Code"
+          },
+          "unit_cost": {
+            "type": "string",
+            "title": "Unit Cost"
+          },
+          "current_price": {
+            "type": "string",
+            "title": "Current Price"
+          },
+          "current_margin_pct": {
+            "type": "string",
+            "title": "Current Margin Pct"
+          },
+          "target_margin_pct": {
+            "type": "string",
+            "title": "Target Margin Pct"
+          },
+          "suggested_price": {
+            "type": "string",
+            "title": "Suggested Price"
+          },
+          "suggested_margin_pct": {
+            "type": "string",
+            "title": "Suggested Margin Pct"
+          },
+          "price_change_amount": {
+            "type": "string",
+            "title": "Price Change Amount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_code",
+          "variant_code",
+          "description",
+          "unit_cost",
+          "current_price",
+          "current_margin_pct",
+          "target_margin_pct",
+          "suggested_price",
+          "suggested_margin_pct",
+          "price_change_amount"
+        ],
+        "title": "PricingSuggestion"
+      },
+      "PurchaseLineResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "raw_item_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Item Code"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "quantity_cases": {
+            "type": "string",
+            "title": "Quantity Cases"
+          },
+          "units_per_case": {
+            "type": "integer",
+            "title": "Units Per Case"
+          },
+          "case_cost": {
+            "type": "string",
+            "title": "Case Cost"
+          },
+          "unit_cost": {
+            "type": "string",
+            "title": "Unit Cost"
+          },
+          "line_total": {
+            "type": "string",
+            "title": "Line Total"
+          },
+          "matched_item_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Item Code"
+          },
+          "matched_variant_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Variant Code"
+          },
+          "match_confidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Confidence"
+          },
+          "match_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Type"
+          },
+          "validation_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validation Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "quantity_cases",
+          "units_per_case",
+          "case_cost",
+          "unit_cost",
+          "line_total"
+        ],
+        "title": "PurchaseLineResponse"
+      },
+      "PurchaseResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "supplier_name": {
+            "type": "string",
+            "title": "Supplier Name"
+          },
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice Number"
+          },
+          "invoice_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Invoice Date"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "terms": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terms"
+          },
+          "po_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Po Number"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          },
+          "subtotal": {
+            "type": "string",
+            "title": "Subtotal"
+          },
+          "fees": {
+            "type": "string",
+            "title": "Fees"
+          },
+          "discounts": {
+            "type": "string",
+            "title": "Discounts"
+          },
+          "total_amount": {
+            "type": "string",
+            "title": "Total Amount"
+          },
+          "file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Path"
+          },
+          "validation_flags": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validation Flags"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseLineResponse"
+            },
+            "type": "array",
+            "title": "Lines",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "supplier_name",
+          "invoice_number",
+          "invoice_date",
+          "subtotal",
+          "fees",
+          "discounts",
+          "total_amount",
+          "created_at"
+        ],
+        "title": "PurchaseResponse"
+      },
+      "StoreResponse": {
+        "properties": {
+          "store_id": {
+            "type": "string",
+            "title": "Store Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "store_id",
+          "name",
+          "timezone"
+        ],
+        "title": "StoreResponse"
+      },
+      "SubmitPriceChangeRequest": {
+        "properties": {
+          "store_id": {
+            "type": "string",
+            "title": "Store Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PriceChangeItemInput"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "change_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "store_id",
+          "items"
+        ],
+        "title": "SubmitPriceChangeRequest"
+      },
+      "TenderBreakdownItem": {
+        "properties": {
+          "tender_type": {
+            "type": "string",
+            "title": "Tender Type"
+          },
+          "total_amount": {
+            "type": "string",
+            "title": "Total Amount"
+          },
+          "transaction_count": {
+            "type": "integer",
+            "title": "Transaction Count"
+          },
+          "percentage": {
+            "type": "string",
+            "title": "Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tender_type",
+          "total_amount",
+          "transaction_count",
+          "percentage"
+        ],
+        "title": "TenderBreakdownItem"
+      },
+      "TransactionDetailResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "store_id": {
+            "type": "string",
+            "title": "Store Id"
+          },
+          "sequence_no": {
+            "type": "integer",
+            "title": "Sequence No"
+          },
+          "business_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Business Date"
+          },
+          "batch_seq": {
+            "type": "integer",
+            "title": "Batch Seq"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "device_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Type"
+          },
+          "staff_id": {
+            "type": "string",
+            "title": "Staff Id"
+          },
+          "staff_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Staff Name"
+          },
+          "shift_no": {
+            "type": "integer",
+            "title": "Shift No"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "ended_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ended At"
+          },
+          "original_sequence_no": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Sequence No"
+          },
+          "net_sales": {
+            "type": "string",
+            "title": "Net Sales"
+          },
+          "tax_total": {
+            "type": "string",
+            "title": "Tax Total"
+          },
+          "gift_card_loads": {
+            "type": "string",
+            "title": "Gift Card Loads"
+          },
+          "grand_total": {
+            "type": "string",
+            "title": "Grand Total"
+          },
+          "is_flagged_for_review": {
+            "type": "boolean",
+            "title": "Is Flagged For Review"
+          },
+          "flag_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flag Reason"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/TransactionLineDetail"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "tenders": {
+            "items": {
+              "$ref": "#/components/schemas/TransactionTenderDetail"
+            },
+            "type": "array",
+            "title": "Tenders"
+          },
+          "taxes": {
+            "items": {
+              "$ref": "#/components/schemas/TransactionTaxDetail"
+            },
+            "type": "array",
+            "title": "Taxes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "store_id",
+          "sequence_no",
+          "business_date",
+          "batch_seq",
+          "type",
+          "status",
+          "device_id",
+          "staff_id",
+          "shift_no",
+          "started_at",
+          "ended_at",
+          "net_sales",
+          "tax_total",
+          "gift_card_loads",
+          "grand_total",
+          "is_flagged_for_review",
+          "lines",
+          "tenders",
+          "taxes"
+        ],
+        "title": "TransactionDetailResponse"
+      },
+      "TransactionLineDetail": {
+        "properties": {
+          "line_no": {
+            "type": "integer",
+            "title": "Line No"
+          },
+          "line_type": {
+            "type": "string",
+            "title": "Line Type"
+          },
+          "item_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Code"
+          },
+          "variant_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant Code"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "department_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Code"
+          },
+          "quantity": {
+            "type": "string",
+            "title": "Quantity"
+          },
+          "unit_price": {
+            "type": "string",
+            "title": "Unit Price"
+          },
+          "extended_amount": {
+            "type": "string",
+            "title": "Extended Amount"
+          },
+          "tax_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tax Group"
+          },
+          "is_voided": {
+            "type": "boolean",
+            "title": "Is Voided"
+          },
+          "is_flagged": {
+            "type": "boolean",
+            "title": "Is Flagged"
+          },
+          "flag_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flag Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line_no",
+          "line_type",
+          "quantity",
+          "unit_price",
+          "extended_amount",
+          "is_voided",
+          "is_flagged"
+        ],
+        "title": "TransactionLineDetail"
+      },
+      "TransactionSearchResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TransactionSummaryItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "pages": {
+            "type": "integer",
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit",
+          "pages"
+        ],
+        "title": "TransactionSearchResponse"
+      },
+      "TransactionSummaryItem": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "store_id": {
+            "type": "string",
+            "title": "Store Id"
+          },
+          "sequence_no": {
+            "type": "integer",
+            "title": "Sequence No"
+          },
+          "business_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Business Date"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "staff_id": {
+            "type": "string",
+            "title": "Staff Id"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "net_sales": {
+            "type": "string",
+            "title": "Net Sales"
+          },
+          "grand_total": {
+            "type": "string",
+            "title": "Grand Total"
+          },
+          "is_flagged_for_review": {
+            "type": "boolean",
+            "title": "Is Flagged For Review"
+          },
+          "flag_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flag Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "store_id",
+          "sequence_no",
+          "business_date",
+          "type",
+          "status",
+          "device_id",
+          "staff_id",
+          "started_at",
+          "net_sales",
+          "grand_total",
+          "is_flagged_for_review"
+        ],
+        "title": "TransactionSummaryItem"
+      },
+      "TransactionTaxDetail": {
+        "properties": {
+          "tax_group": {
+            "type": "string",
+            "title": "Tax Group"
+          },
+          "taxable_amount": {
+            "type": "string",
+            "title": "Taxable Amount"
+          },
+          "tax_amount": {
+            "type": "string",
+            "title": "Tax Amount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tax_group",
+          "taxable_amount",
+          "tax_amount"
+        ],
+        "title": "TransactionTaxDetail"
+      },
+      "TransactionTenderDetail": {
+        "properties": {
+          "tender_type": {
+            "type": "string",
+            "title": "Tender Type"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          },
+          "tendered": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tendered"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "card_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Type"
+          },
+          "card_last4": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Last4"
+          },
+          "wallet_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wallet Type"
+          },
+          "account_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tender_type",
+          "amount"
+        ],
+        "title": "TransactionTenderDetail"
+      },
+      "ValidatedInvoice-Input": {
+        "properties": {
+          "supplier_name": {
+            "type": "string",
+            "title": "Supplier Name"
+          },
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice Number"
+          },
+          "invoice_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Invoice Date"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "terms": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terms"
+          },
+          "po_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Po Number"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          },
+          "extracted_subtotal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Subtotal"
+          },
+          "computed_subtotal": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Computed Subtotal"
+          },
+          "fees": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Fees"
+          },
+          "discounts": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Discounts"
+          },
+          "extracted_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Total"
+          },
+          "computed_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Computed Total"
+          },
+          "subtotal_mismatch": {
+            "type": "boolean",
+            "title": "Subtotal Mismatch"
+          },
+          "total_mismatch": {
+            "type": "boolean",
+            "title": "Total Mismatch"
+          },
+          "validation_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Validation Flags",
+            "default": []
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/ValidatedInvoiceLine-Input"
+            },
+            "type": "array",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplier_name",
+          "invoice_number",
+          "invoice_date",
+          "computed_subtotal",
+          "fees",
+          "discounts",
+          "computed_total",
+          "subtotal_mismatch",
+          "total_mismatch",
+          "lines"
+        ],
+        "title": "ValidatedInvoice"
+      },
+      "ValidatedInvoice-Output": {
+        "properties": {
+          "supplier_name": {
+            "type": "string",
+            "title": "Supplier Name"
+          },
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice Number"
+          },
+          "invoice_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Invoice Date"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          },
+          "terms": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terms"
+          },
+          "po_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Po Number"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          },
+          "extracted_subtotal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Subtotal"
+          },
+          "computed_subtotal": {
+            "type": "string",
+            "title": "Computed Subtotal"
+          },
+          "fees": {
+            "type": "string",
+            "title": "Fees"
+          },
+          "discounts": {
+            "type": "string",
+            "title": "Discounts"
+          },
+          "extracted_total": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Total"
+          },
+          "computed_total": {
+            "type": "string",
+            "title": "Computed Total"
+          },
+          "subtotal_mismatch": {
+            "type": "boolean",
+            "title": "Subtotal Mismatch"
+          },
+          "total_mismatch": {
+            "type": "boolean",
+            "title": "Total Mismatch"
+          },
+          "validation_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Validation Flags",
+            "default": []
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/ValidatedInvoiceLine-Output"
+            },
+            "type": "array",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplier_name",
+          "invoice_number",
+          "invoice_date",
+          "computed_subtotal",
+          "fees",
+          "discounts",
+          "computed_total",
+          "subtotal_mismatch",
+          "total_mismatch",
+          "lines"
+        ],
+        "title": "ValidatedInvoice"
+      },
+      "ValidatedInvoiceLine-Input": {
+        "properties": {
+          "line_number": {
+            "type": "integer",
+            "title": "Line Number"
+          },
+          "raw_item_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Item Code"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "quantity_cases": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Quantity Cases"
+          },
+          "units_per_case": {
+            "type": "integer",
+            "title": "Units Per Case"
+          },
+          "case_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Case Cost"
+          },
+          "extracted_unit_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Unit Cost"
+          },
+          "computed_unit_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Computed Unit Cost"
+          },
+          "extracted_line_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Line Total"
+          },
+          "computed_line_total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Computed Line Total"
+          },
+          "line_total_mismatch": {
+            "type": "boolean",
+            "title": "Line Total Mismatch"
+          },
+          "unit_cost_mismatch": {
+            "type": "boolean",
+            "title": "Unit Cost Mismatch"
+          },
+          "matched_item_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Item Code"
+          },
+          "matched_variant_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Variant Code"
+          },
+          "matched_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Description"
+          },
+          "current_retail_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Retail Price"
+          },
+          "current_margin_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Margin Pct"
+          },
+          "match_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Match Confidence"
+          },
+          "match_type": {
+            "type": "string",
+            "title": "Match Type"
+          },
+          "candidate_matches": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateMatch-Input"
+            },
+            "type": "array",
+            "title": "Candidate Matches",
+            "default": []
+          },
+          "validation_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Validation Flags",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "line_number",
+          "description",
+          "quantity_cases",
+          "units_per_case",
+          "case_cost",
+          "computed_unit_cost",
+          "computed_line_total",
+          "line_total_mismatch",
+          "unit_cost_mismatch",
+          "match_confidence",
+          "match_type"
+        ],
+        "title": "ValidatedInvoiceLine"
+      },
+      "ValidatedInvoiceLine-Output": {
+        "properties": {
+          "line_number": {
+            "type": "integer",
+            "title": "Line Number"
+          },
+          "raw_item_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Item Code"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "quantity_cases": {
+            "type": "string",
+            "title": "Quantity Cases"
+          },
+          "units_per_case": {
+            "type": "integer",
+            "title": "Units Per Case"
+          },
+          "case_cost": {
+            "type": "string",
+            "title": "Case Cost"
+          },
+          "extracted_unit_cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Unit Cost"
+          },
+          "computed_unit_cost": {
+            "type": "string",
+            "title": "Computed Unit Cost"
+          },
+          "extracted_line_total": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Line Total"
+          },
+          "computed_line_total": {
+            "type": "string",
+            "title": "Computed Line Total"
+          },
+          "line_total_mismatch": {
+            "type": "boolean",
+            "title": "Line Total Mismatch"
+          },
+          "unit_cost_mismatch": {
+            "type": "boolean",
+            "title": "Unit Cost Mismatch"
+          },
+          "matched_item_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Item Code"
+          },
+          "matched_variant_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Variant Code"
+          },
+          "matched_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched Description"
+          },
+          "current_retail_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Retail Price"
+          },
+          "current_margin_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Margin Pct"
+          },
+          "match_confidence": {
+            "type": "string",
+            "title": "Match Confidence"
+          },
+          "match_type": {
+            "type": "string",
+            "title": "Match Type"
+          },
+          "candidate_matches": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateMatch-Output"
+            },
+            "type": "array",
+            "title": "Candidate Matches",
+            "default": []
+          },
+          "validation_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Validation Flags",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "line_number",
+          "description",
+          "quantity_cases",
+          "units_per_case",
+          "case_cost",
+          "computed_unit_cost",
+          "computed_line_total",
+          "line_total_mismatch",
+          "unit_cost_mismatch",
+          "match_confidence",
+          "match_type"
+        ],
+        "title": "ValidatedInvoiceLine"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WatchListItem": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "sequence_no": {
+            "type": "integer",
+            "title": "Sequence No"
+          },
+          "business_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Business Date"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "staff_id": {
+            "type": "string",
+            "title": "Staff Id"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          },
+          "watch_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Watch Reasons"
+          },
+          "is_flagged": {
+            "type": "boolean",
+            "title": "Is Flagged"
+          },
+          "flag_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flag Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "sequence_no",
+          "business_date",
+          "type",
+          "status",
+          "device_id",
+          "staff_id",
+          "timestamp",
+          "amount",
+          "watch_reasons",
+          "is_flagged"
+        ],
+        "title": "WatchListItem"
+      },
+      "WatchListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WatchListItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "pages": {
+            "type": "integer",
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit",
+          "pages"
+        ],
+        "title": "WatchListResponse"
+      }
+    }
+  }
+}

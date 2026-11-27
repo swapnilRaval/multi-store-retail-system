@@ -292,3 +292,66 @@ class ReconciliationLog(Base):
     status = Column(String(20), nullable=False)  # 'MATCHED', 'DISCREPANCY'
     anomaly_notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+
+
+class PriceChange(Base):
+    __tablename__ = "price_changes"
+
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    change_id = Column(String(50), nullable=False, unique=True, index=True)
+    store_id = Column(String(10), ForeignKey("stores.store_id"), nullable=False, index=True)
+    status = Column(String(20), nullable=False, default="PENDING")  # 'PENDING', 'APPLIED', 'PARTIAL', 'REJECTED'
+    sent_file_path = Column(Text, nullable=True)
+    raw_xml = Column(Text, nullable=True)
+    payload = Column(JSON, nullable=False)
+    error_code = Column(String(20), nullable=True)
+    rejection_reason = Column(Text, nullable=True)
+    parent_change_id = Column(String(50), nullable=True, index=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    resolved_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class Purchase(Base):
+    __tablename__ = "purchases"
+
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    supplier_name = Column(String(100), nullable=False)
+    invoice_number = Column(String(50), nullable=False, unique=True, index=True)
+    invoice_date = Column(Date, nullable=False)
+    due_date = Column(Date, nullable=True)
+    terms = Column(String(50), nullable=True)
+    po_number = Column(String(50), nullable=True)
+    subtotal = Column(Numeric(12, 2), nullable=False)
+    fees = Column(Numeric(12, 2), nullable=False, default=0)
+    discounts = Column(Numeric(12, 2), nullable=False, default=0)
+    total_amount = Column(Numeric(12, 2), nullable=False)
+    store_id = Column(String(10), ForeignKey("stores.store_id"), nullable=True)
+    file_path = Column(String(255), nullable=True)
+    raw_extraction = Column(JSON, nullable=True)
+    validation_flags = Column(JSON, nullable=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+
+    lines = relationship("PurchaseLine", back_populates="purchase", cascade="all, delete-orphan")
+
+
+class PurchaseLine(Base):
+    __tablename__ = "purchase_lines"
+
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    purchase_id = Column(BigInteger, ForeignKey("purchases.id"), nullable=False, index=True)
+    raw_item_code = Column(String(50), nullable=True)
+    description = Column(String(255), nullable=False)
+    quantity_cases = Column(Numeric(10, 2), nullable=False)
+    units_per_case = Column(Integer, nullable=False, default=1)
+    case_cost = Column(Numeric(12, 2), nullable=False)
+    unit_cost = Column(Numeric(12, 4), nullable=False)
+    line_total = Column(Numeric(12, 2), nullable=False)
+    matched_item_code = Column(String(50), nullable=True)
+    matched_variant_code = Column(String(10), nullable=True)
+    match_confidence = Column(Numeric(5, 2), nullable=True)
+    match_type = Column(String(20), nullable=True)  # 'EXACT_CODE', 'FUZZY_DESC', 'NEW_ITEM', 'MANUAL'
+    validation_notes = Column(Text, nullable=True)
+
+    purchase = relationship("Purchase", back_populates="lines")
+
+

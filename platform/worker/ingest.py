@@ -14,7 +14,7 @@ from platform.db.models import (
     ProcessedFile, ImportLog, QuarantinedFile,
     Store, Device, Staff, BusinessAccount, Department, Item,
     Transaction, TransactionLine, TransactionTax, Tender, CashDrop,
-    ShiftSummary, EodSummary
+    ShiftSummary, EodSummary, PriceChange
 )
 from platform.worker.parsers import parse_v2_xml, parse_v3_json
 from shared.models import CanonicalTransactionLog
@@ -77,6 +77,11 @@ class IngestionService:
             # File already processed. Do not reprocess.
             return None
 
+        existing_quarantine = self.db.query(QuarantinedFile).filter_by(content_hash=content_hash).first()
+        if existing_quarantine:
+            # File already quarantined. Do not reprocess or spam quarantine table.
+            return None
+
         # Read content
         try:
             with open(file_path, "r", encoding="utf-8") as f:
@@ -100,6 +105,15 @@ class IngestionService:
     def _quarantine(self, file_path: str, file_name: str, content_hash: Optional[str], stage: str, reason: str, raw_snippet: Optional[str] = None):
         """Records damaged/unparseable file into quarantined_files without stopping pipeline."""
         try:
+            if content_hash:
+                existing_q = self.db.query(QuarantinedFile).filter_by(content_hash=content_hash).first()
+                if existing_q:
+                    return
+            else:
+                existing_q = self.db.query(QuarantinedFile).filter_by(file_name=file_name).first()
+                if existing_q:
+                    return
+
             q = QuarantinedFile(
                 file_path=file_path,
                 file_name=file_name,
@@ -415,6 +429,8 @@ class IngestionService:
                 raw_summary=raw_summary
             )
             self.db.add(shift_sum)
+            from platform.reconciliation import compute_shift_reconciliation
+            compute_shift_reconciliation(self.db, shift_sum)
             log = ImportLog(
                 file_id=pf.id,
                 file_name=file_name,
@@ -490,6 +506,8 @@ class IngestionService:
                 raw_summary=raw_summary
             )
             self.db.add(eod_sum)
+            from platform.reconciliation import compute_eod_reconciliation
+            compute_eod_reconciliation(self.db, eod_sum)
             log = ImportLog(
                 file_id=pf.id,
                 file_name=file_name,
@@ -512,16 +530,81 @@ class IngestionService:
             parts = file_name.split("_")
             f_type = parts[0]
             store_id = parts[1].split(".")[0] if len(parts) > 1 else "UNKNOWN"
-            pf = ProcessedFile(
-                file_path=file_path,
-                file_name=file_name,
-                content_hash=content_hash,
-                file_format="XML_V2",
-                file_type=f_type,
-                store_id=store_id,
-                file_size_bytes=file_size
-            )
-            self.db.add(pf)
+            existing_pf = self.db.query(ProcessedFile).filter_by(content_hash=content_hash).first()
+            if existing_pf:
+                pf = existing_pf
+            else:
+                pf = ProcessedFile(
+                    file_path=file_path,
+                    file_name=file_name,
+                    content_hash=content_hash,
+                    file_format="XML_V2",
+                    file_type=f_type,
+                    store_id=store_id,
+                    file_size_bytes=file_size
+                )
+                self.db.add(pf)
+                self.db.flush()
+
+            # Handle ACK/REJ resolution
+            if f_type in ("ACK", "REJ"):
+                with open(file_path, "r", encoding="utf-8") as f:
+                    xml_text = f.read()
+                try:
+                    root = ET.fromstring(xml_text)
+                    change_id = root.attrib.get("changeId")
+                    if change_id:
+                        price_change = self.db.query(PriceChange).filter_by(change_id=change_id).first()
+                        if price_change:
+                            processed_str = root.attrib.get("processed")
+                            proc_dt = datetime.strptime(processed_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) if processed_str else datetime.now(timezone.utc)
+                            price_change.resolved_at = proc_dt
+
+                            if f_type == "ACK":
+                                result = root.attrib.get("result", "APPLIED")
+                                price_change.status = result
+                                item_results = root.findall("ItemResult")
+                                rejections = []
+                                for ir in item_results:
+                                    if ir.attrib.get("result") == "REJECTED":
+                                        rejections.append(f"{ir.attrib.get('code')}: {ir.attrib.get('message')}")
+                                    elif ir.attrib.get("result") == "APPLIED":
+                                        # Apply price change to local items table
+                                        code = ir.attrib.get("code")
+                                        variant = ir.attrib.get("variant", "000")
+                                        action = ir.attrib.get("action")
+                                        if price_change.payload:
+                                            for p_item in price_change.payload:
+                                                if p_item.get("code") == code and p_item.get("variant", "000") == variant:
+                                                    db_item = self.db.query(Item).filter_by(item_code=code, variant_code=variant).first()
+                                                    if db_item:
+                                                        if action == "update":
+                                                            if "price" in p_item and p_item["price"] is not None:
+                                                                db_item.price = Decimal(str(p_item["price"]))
+                                                            if "description" in p_item and p_item["description"]:
+                                                                db_item.description = str(p_item["description"])
+                                                        elif action == "deactivate":
+                                                            db_item.active = False
+                                                    elif action == "add":
+                                                        new_it = Item(
+                                                            item_code=code,
+                                                            variant_code=variant,
+                                                            description=p_item.get("description", ""),
+                                                            department_code=p_item.get("dept", "99"),
+                                                            price=Decimal(p_item.get("price", "0.00")),
+                                                            tax_group=p_item.get("taxGroup", "T0"),
+                                                            active=True
+                                                        )
+                                                        self.db.add(new_it)
+                                if rejections:
+                                    price_change.rejection_reason = "; ".join(rejections)
+                            elif f_type == "REJ":
+                                price_change.status = "REJECTED"
+                                price_change.error_code = root.attrib.get("errorCode")
+                                price_change.rejection_reason = root.attrib.get("message")
+                except Exception as ex:
+                    print(f"Warning: could not parse ACK/REJ XML: {ex}")
+
             log = ImportLog(
                 file_id=pf.id,
                 file_name=file_name,

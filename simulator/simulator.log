@@ -1,0 +1,50 @@
+[2026-11-25 07:29:11 UTC] Seeded 88 items from PRICELIST_BL01.xml into local price list.
+[2026-11-25 07:29:42 UTC] Processing incoming inbox file: CHG-LIVE-20261025-0001.xml
+[2026-11-25 07:29:42 UTC] Generated ACK_BL01_CHG-LIVE-20261025-0001.xml (APPLIED: 2 applied, 0 rejected)
+[2026-11-25 07:29:42 UTC] Processing incoming inbox file: CHG-LIVE-20261025-0002.xml
+[2026-11-25 07:29:42 UTC] Generated ACK_BL01_CHG-LIVE-20261025-0002.xml (REJECTED: 0 applied, 1 rejected)
+[2026-11-25 07:29:42 UTC] Processing incoming inbox file: CHG-LIVE-20261025-0002-R1.xml
+[2026-11-25 07:29:42 UTC] Generated ACK_BL01_CHG-LIVE-20261025-0002-R1.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 07:37:48 UTC] Processing incoming inbox file: CHG-20261125-0001.xml
+[2026-11-25 07:37:48 UTC] Generated ACK_BL01_CHG-20261125-0001.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 07:37:48 UTC] Processing incoming inbox file: CHG-20261125-0002.xml
+[2026-11-25 07:37:48 UTC] Generated ACK_BL01_CHG-20261125-0002.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 07:37:48 UTC] Processing incoming inbox file: CHG-20261125-0003.xml
+[2026-11-25 07:37:48 UTC] Generated ACK_BL01_CHG-20261125-0003.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 07:37:48 UTC] Processing incoming inbox file: CHG-20261125-0004.xml
+[2026-11-25 07:37:48 UTC] Generated ACK_BL01_CHG-20261125-0004.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 07:39:48 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
+[2026-11-25 07:45:07 UTC] Processing incoming inbox file: CHG-20261125-0005.xml
+[2026-11-25 07:45:07 UTC] Generated ACK_BL01_CHG-20261125-0005.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 07:46:09 UTC] Processing incoming inbox file: CHG-20261125-0006.xml
+[2026-11-25 07:46:09 UTC] Generated ACK_BL01_CHG-20261125-0006.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 07:50:26 UTC] Processing incoming inbox file: CHG-20261125-0007.xml
+[2026-11-25 07:50:26 UTC] Generated ACK_BL01_CHG-20261125-0007.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 07:50:45 UTC] Processing incoming inbox file: CHG-20261125-0008.xml
+[2026-11-25 07:50:45 UTC] Generated ACK_BL02_CHG-20261125-0008.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 07:59:10 UTC] Processing incoming inbox file: CHG-20261125-0009.xml
+[2026-11-25 07:59:10 UTC] Generated ACK_BL01_CHG-20261125-0009.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 09:35:41 UTC] Processing incoming inbox file: CHG-20261125-0010.xml
+[2026-11-25 09:35:41 UTC] Generated ACK_BL01_CHG-20261125-0010.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 09:37:54 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
+[2026-11-25 09:39:06 UTC] Processing incoming inbox file: CHG-20261125-0011.xml
+[2026-11-25 09:39:06 UTC] Generated ACK_BL01_CHG-20261125-0011.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 09:39:27 UTC] Processing incoming inbox file: CHG-20261125-0012.xml
+[2026-11-25 09:39:27 UTC] Generated ACK_BL01_CHG-20261125-0012.xml (APPLIED: 1 applied, 0 rejected)
+[2026-11-25 09:42:44 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
+[2026-11-25 09:44:40 UTC] Inbox watcher stopped by user.
+[2026-11-25 09:53:46 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
+[2026-11-25 09:53:46 UTC] Processing incoming inbox file: CHG-20261125-0013.xml
+[2026-11-25 09:53:46 UTC] Generated ACK_BL01_CHG-20261125-0013.xml (APPLIED: 9 applied, 0 rejected)
+[2026-11-25 10:17:45 UTC] Inbox watcher stopped by user.
+[2026-11-26 03:43:27 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
+[2026-11-26 03:55:11 UTC] Processing incoming inbox file: CHG-20261126-0001.xml
+[2026-11-26 03:55:12 UTC] Generated ACK_BL01_CHG-20261126-0001.xml (PARTIAL: 88 applied, 2 rejected)
+[2026-11-26 03:55:34 UTC] Processing incoming inbox file: CHG-20261126-0001-R1.xml
+[2026-11-26 03:55:34 UTC] Generated ACK_BL01_CHG-20261126-0001-R1.xml (PARTIAL: 88 applied, 2 rejected)
+[2026-11-26 10:33:48 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
+[2026-11-26 10:41:02 UTC] Inbox watcher stopped by user.
+[2026-11-26 10:46:09 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
+[2026-11-26 10:56:10 UTC] Inbox watcher stopped by user.
+[2026-11-27 06:28:02 UTC] Starting inbox watcher daemon (polling D:\Swapnil\Interview-task-2\data_package\inbox every 1.0s)...
+[2026-11-27 06:32:48 UTC] Inbox watcher stopped by user.

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ChangeAck changeId="CHG-LIVE-20261025-0002" storeId="BL01" processed="2026-11-25 12:59:42" result="REJECTED">
+  <ItemResult code="200000001025" variant="000" action="update" result="REJECTED" errorCode="E318" message="Price must be greater than 0.00 and at most 999.99 with exactly 2 decimal places."/>
+</ChangeAck>
